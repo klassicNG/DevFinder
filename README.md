@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+DevFinder 🔍
 
-## Getting Started
+DevFinder is a modern, responsive React application built with Next.js and Tailwind CSS. It leverages the GitHub REST API to allow users to search for GitHub profiles and instantly visualize key developer statistics, user details, and their latest repositories.
 
-First, run the development server:
+(Note: Replace this link with a screenshot of your running app)
 
-```bash
+🚀 Features
+
+Instant Search: Fetches GitHub user profiles asynchronously via the GitHub REST API.
+
+Dynamic Profile Card: Displays user bio, location, blog link, Twitter handle, and company.
+
+Visual Statistics: Clean grid layout showing follower counts, following, and public repositories.
+
+Repository Showcase: Lists the 6 most recently updated repositories with language badges and star counts.
+
+Robust Error Handling: Graceful UI feedback for non-existent users or network errors.
+
+Responsive UI: Fully mobile-optimized layout using Tailwind CSS utility classes.
+
+🛠️ Tech Stack
+
+Framework: Next.js (React)
+
+Styling: Tailwind CSS
+
+Icons: Lucide React
+
+Data Source: GitHub REST API
+
+📦 Getting Started
+
+Follow these instructions to set up the project locally on your machine.
+
+Prerequisites
+
+Node.js (v14 or higher) installed.
+
+npm or yarn package manager.
+
+Installation
+
+Clone the repository:
+
+git clone [https://github.com/your-username/devfinder.git](https://github.com/your-username/devfinder.git)
+cd devfinder
+
+
+Install dependencies:
+
+npm install
+# Important: Ensure the icon library is installed
+npm install lucide-react
+
+
+Run the development server:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+View the app:
+Open your browser and navigate to http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+📂 Code Structure
 
-## Learn More
+pages/index.js: Contains the main application logic, state management (useState), and API fetching functions.
 
-To learn more about Next.js, take a look at the following resources:
+styles/globals.css: Tailwind directives and global styles.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+🔧 How It Works
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application uses a searchUser asynchronous function that performs two parallel fetch requests:
 
-## Deploy on Vercel
+User Data: https://api.github.com/users/{username}
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Repositories: https://api.github.com/users/{username}/repos?sort=updated
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+It manages state for loading, error, and userData to ensure a smooth user experience (UX) during data retrieval.
+
+🔮 Future Improvements
+
+[ ] Add Light/Dark mode toggle.
+
+[ ] Implement pagination for repositories.
+
+[ ] Add charts to visualize most used languages.
+
+📝 License
+
+This project is open source and available under the MIT License.
+
+Built with ❤️ by [Your Name]
